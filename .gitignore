@@ -1,12 +1,12 @@
 # Build results
 bin/
 obj/
-*.dll
-*.exe
-*.pdb
+.vs/
+*.user
+*.suo
+packages/
 
 # IDE
-.vs/
 .vscode/
 *.csproj.user
 *.sln.user
