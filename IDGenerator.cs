@@ -3,22 +3,33 @@ namespace Library_Management_System;
 public class IDGenerator
 {
     // prop
-    private readonly List<long> IDStore;
+    public readonly List<int> IDStore;
+    private int ID {get; set;}
 
     // ctor
     public IDGenerator()
     {
+        ID = 0;
         IDStore = [];
     }
 
-    public long GenerateBookID()
+    public int GenerateBookID()
     {
-        long id = new Random().NextInt64(0, 9999);
-        while (IDStore.Contains(id))
+        if (IDStore.Count == 0)
         {
-            id = new Random().NextInt64(0, 9999);
-            IDStore.Add(id);
+          ++ID;  
+        } else
+        {
+            ID = IDStore[^1] + 1;
         }
-        return id;
+       
+       IDStore.Add(ID);
+        // long id = new Random().NextInt64(0, 9999);
+        // while (IDStore.Contains(id))
+        // {
+        //     id = new Random().NextInt64(0, 9999);
+        //     IDStore.Add(id);
+        // }
+        return ID;
     }
 }

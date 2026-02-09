@@ -3,11 +3,14 @@ namespace Library_Management_System;
 public class LibraryManager : ILibraryManager
 {
     // props
+    private readonly IDGenerator _idGenerator;
+
     public Dictionary<long, Book> BookStore;
     //public List<Book> BookStore;
 
     public LibraryManager()
     {
+         _idGenerator = new IDGenerator();
         BookStore = [];
     }
 
@@ -15,7 +18,11 @@ public class LibraryManager : ILibraryManager
 
     public Book RequestBookDetails()
     {
-        Book _book = new(); // create new book instance
+        Book _book = new()
+        {
+            ID = _idGenerator.GenerateBookID()
+        }; // create new book instance and set ID
+        
         // Book Title
         Console.Write("Enter the book title: ");
         string title = Console.ReadLine()!;
@@ -60,6 +67,7 @@ public class LibraryManager : ILibraryManager
     {
         Book book = RequestBookDetails();
         book.Status = "Available";
+        Console.WriteLine($"ID: {book.ID}");
         BookStore.Add(book.ID, book);
         Console.WriteLine($"\nNew book: '{book.BookTitle}' added successfully!\n");
     }
