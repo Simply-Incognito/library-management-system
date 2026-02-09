@@ -10,7 +10,7 @@ public class LibraryManager : ILibraryManager
 
     public LibraryManager()
     {
-         _idGenerator = new IDGenerator();
+        _idGenerator = new IDGenerator();
         BookStore = [];
     }
 
@@ -22,7 +22,7 @@ public class LibraryManager : ILibraryManager
         {
             ID = _idGenerator.GenerateBookID()
         }; // create new book instance and set ID
-        
+
         // Book Title
         Console.Write("Enter the book title: ");
         string title = Console.ReadLine()!;
@@ -55,7 +55,7 @@ public class LibraryManager : ILibraryManager
 
         while (!isValidInt || publicationYear > DateTime.Now.Year)
         {
-            Console.Write("Invalid year! Enter a valid publication year");
+            Console.Write("\nInvalid year! Enter a valid publication year: ");
             isValidInt = int.TryParse(Console.ReadLine()!, out publicationYear);
         }
 
@@ -66,8 +66,6 @@ public class LibraryManager : ILibraryManager
     public void AddBook()
     {
         Book book = RequestBookDetails();
-        book.Status = "Available";
-        Console.WriteLine($"ID: {book.ID}");
         BookStore.Add(book.ID, book);
         Console.WriteLine($"\nNew book: '{book.BookTitle}' added successfully!\n");
     }
@@ -75,18 +73,15 @@ public class LibraryManager : ILibraryManager
     {
         if (BookStore.Count == 0)
         {
-            Console.WriteLine("\nAll dusty here. No book to display.");
+            Console.WriteLine("\nAll dusty here. No book to display.\n");
         }
         else
         {
-            int index = 1;
-
             foreach (var bookRecord in BookStore)
             {
                 Console.WriteLine("--------------------------------------------------");
-                Console.WriteLine($"Book {index}:");
+                Console.WriteLine($"Book {bookRecord.Key}:");
                 Console.WriteLine($"* Book ID: {bookRecord.Key}\n* Book Title: {bookRecord.Value.BookTitle}\n* Book Author: {bookRecord.Value.AuthorName}\n* Publication Year: {bookRecord.Value.PublicationYear}\n* Availabilty Status: {bookRecord.Value.Status}\n");
-                ++index;
             }
         }
     }
@@ -128,7 +123,7 @@ public class LibraryManager : ILibraryManager
         // check if bookstore has any books
         if (BookStore.Count == 0)
         {
-            Console.Error.WriteLine("\nNothing to borrow. Bookstore is empty.\n");
+            Console.Error.WriteLine("\nNothing here. Bookstore is empty.\n");
             return;
         }
 

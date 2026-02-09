@@ -19,13 +19,13 @@ public class Menu
         while (!exit)
         {
             DisplayMenu();
-            Console.Write("Reply:   ");
+            Console.Write("\nReply:   ");
             bool isValidInt = int.TryParse(Console.ReadLine(), out int choice);
 
             while (!isValidInt)
             {
                 Console.Error.WriteLine("\nInvalid input. Try again.");
-                Console.Write("Reply:   ");
+                Console.Write("\nReply:   ");
                 isValidInt = int.TryParse(Console.ReadLine(), out choice);
             }
 
@@ -61,7 +61,7 @@ public class Menu
 
     public void DisplayMenu()
     {
-        Console.WriteLine($"-----Welcome to the Library Management System------");
+        Console.WriteLine($"\n==================== Welcome to the Library Management System ====================\n");
         Console.WriteLine($"Please select an option: \n1. Add a Book\n2. View All Books\n3. Borrow a Book\n4. Return a Book\n5. Exit");
     }
 }

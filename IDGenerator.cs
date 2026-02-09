@@ -3,8 +3,8 @@ namespace Library_Management_System;
 public class IDGenerator
 {
     // prop
-    public readonly List<int> IDStore;
-    private int ID {get; set;}
+    private readonly List<int> IDStore;
+    private int ID { get; set; }
 
     // ctor
     public IDGenerator()
@@ -17,19 +17,14 @@ public class IDGenerator
     {
         if (IDStore.Count == 0)
         {
-          ++ID;  
-        } else
+            ++ID;
+        }
+        else
         {
             ID = IDStore[^1] + 1;
         }
-       
-       IDStore.Add(ID);
-        // long id = new Random().NextInt64(0, 9999);
-        // while (IDStore.Contains(id))
-        // {
-        //     id = new Random().NextInt64(0, 9999);
-        //     IDStore.Add(id);
-        // }
+
+        IDStore.Add(ID);
         return ID;
     }
 }
